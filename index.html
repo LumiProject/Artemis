@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una noche estrellada para ti</title>
+<meta name="description" content="Un regalo de Navidad: un paseo interactivo por el mundo de Vincent van Gogh.">
+<meta name="theme-color" content="#0b1030">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked intro-open">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ============ INTRO ============ -->
+<div id="intro">
+  <div class="intro-card">
+    <p class="eyebrow">Navidad 2026</p>
+    <h1 class="intro-title">Para <span data-bind="nombre"></span></h1>
+    <p class="intro-sub">Hay una noche estrellada esperándote.</p>
+    <button id="enter" class="btn btn-gold">Entrar a la galería</button>
+    <p class="intro-hint">Activa el sonido para vivirlo mejor ✦</p>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header id="topbar">
+  <a href="#inicio" class="brand">✦ <span data-bind="nombre"></span></a>
+  <nav>
+    <a href="#retrato">Retrato</a>
+    <a href="#galeria">Galería</a>
+    <a href="#lienzo">Lienzo</a>
+    <a href="#vida">Vincent</a>
+    <a href="#desafio">Desafío</a>
+    <a href="#regalo">Regalo</a>
+  </nav>
+  <button id="sound" class="icon-btn" aria-pressed="false" title="Música">♪</button>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="hero">
+  <p class="eyebrow reveal">Un regalo de Navidad</p>
+  <h2 class="hero-title reveal">Una noche estrellada<br><em>solo para ti</em></h2>
+  <p class="lead reveal">Un paseo por el mundo de Vincent van Gogh, hecho con mucho cariño para la artista de mi vida.</p>
+  <div class="countdown reveal" id="countdown" aria-live="polite"></div>
+  <a href="#retrato" class="scroll-cue" aria-label="Bajar">
+    <span></span>
+  </a>
+</section>
+
+<!-- ============ RETRATO ============ -->
+<section id="retrato" class="section">
+  <div class="wrap two-col">
+    <div class="col-text reveal">
+      <p class="eyebrow">Capítulo I</p>
+      <h2>Tú, pintada por Vincent</h2>
+      <p>Si Van Gogh hubiera pasado una tarde contigo, así te habría pintado: con remolinos de luz, con color que se mueve, con esa energía que tienes y no cabe en un lienzo normal.</p>
+      <p class="how"><strong>Descúbrelo:</strong> pasa el cursor (o desliza el dedo) sobre el lienzo para quitar la pintura fresca.</p>
+      <button id="revealAll" class="btn btn-ghost">Revelar de una vez</button>
+    </div>
+    <div class="col-art reveal">
+      <figure class="frame" id="frame">
+        <div class="frame-inner" id="frameInner">
+          <img id="portrait" alt="Retrato al estilo de Van Gogh" src="retrato.jpg">
+          <div class="missing"><p>Coloca tu imagen aquí:<br><code>retrato.jpg</code></p></div>
+          <canvas id="cover" aria-label="Pintura fresca: pasa el cursor para descubrir el retrato"></canvas>
+        </div>
+        <figcaption id="portraitCaption">Retrato de <span data-bind="nombre"></span>, a la manera de Vincent van Gogh</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section id="galeria" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capítulo II</p>
+      <h2>Siete obras que te harían brillar los ojos</h2>
+      <p>Toca cualquier cuadro para verlo grande y conocer su historia.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ LIENZO ============ -->
+<section id="lienzo" class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capítulo III</p>
+      <h2>Ahora te toca a ti: pinta tu cielo</h2>
+      <p>Elige un color, un pincel y deja que el cielo se mueva. Cuando te guste, guárdalo como imagen.</p>
+    </div>
+    <div class="studio reveal">
+      <div class="tools">
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Color"></div>
+        <div class="tool-row">
+          <button class="chip active" data-brush="bristle">Pincelada</button>
+          <button class="chip" data-brush="swirl">Remolino</button>
+          <button class="chip" data-brush="star">Estrellas</button>
+        </div>
+        <label class="size">Grosor
+          <input type="range" id="size" min="4" max="40" value="16">
+        </label>
+        <div class="tool-row">
+          <button class="chip" id="undo">Deshacer</button>
+          <button class="chip" id="clear">Limpiar</button>
+          <button class="chip chip-gold" id="save">Guardar PNG</button>
+        </div>
+      </div>
+      <canvas id="paint" width="1200" height="680" aria-label="Lienzo para dibujar"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDA ============ -->
+<section id="vida" class="section">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capítulo IV</p>
+      <h2>El camino de Vincent</h2>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><span class="yr">1853</span><div><h3>Zundert, Países Bajos</h3><p>Nace el 30 de marzo en una familia de pastor protestante.</p></div></li>
+      <li class="reveal"><span class="yr">1880</span><div><h3>Decide ser artista</h3><p>Con casi 27 años empieza a dibujar en serio. Su hermano Theo lo apoyará toda la vida.</p></div></li>
+      <li class="reveal"><span class="yr">1886</span><div><h3>París</h3><p>Descubre el impresionismo y su paleta se vuelve luminosa.</p></div></li>
+      <li class="reveal"><span class="yr">1888</span><div><h3>Arles y la Casa Amarilla</h3><p>Pinta girasoles, cafés de noche y su famoso dormitorio. Es su etapa más fértil.</p></div></li>
+      <li class="reveal"><span class="yr">1889</span><div><h3>Saint-Rémy</h3><p>Desde su ventana nace <em>La noche estrellada</em>.</p></div></li>
+      <li class="reveal"><span class="yr">1890</span><div><h3>Auvers-sur-Oise</h3><p>En apenas dos meses pinta decenas de obras. Muere el 29 de julio, a los 37 años.</p></div></li>
+    </ol>
+    <blockquote class="quote reveal">
+      «No sé nada con certeza, pero ver las estrellas me hace soñar.»
+      <cite>— Vincent van Gogh, en una carta</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="desafio" class="section">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">Capítulo V</p>
+      <h2>El desafío del girasol</h2>
+      <p>Cinco preguntas sobre Vincent. Al terminar, se abre el regalo.</p>
+    </div>
+    <div class="quiz reveal" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ REGALO ============ -->
+<section id="regalo" class="section gift-section">
+  <div class="wrap narrow center">
+    <div class="section-head reveal">
+      <p class="eyebrow">Final</p>
+      <h2 id="giftTitle">Tu regalo te espera</h2>
+      <p id="giftHint">Completa el desafío del girasol para desbloquearlo.</p>
+    </div>
+    <button id="gift" class="gift is-locked" aria-label="Abrir regalo" disabled>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g id="giftBody">
+          <rect x="30" y="92" width="140" height="94" rx="6" fill="#2c56b8"/>
+          <path d="M30 120 q20 -12 40 0 t40 0 t40 0 t20 0" stroke="#6c9be0" stroke-width="3" fill="none" opacity=".7"/>
+          <path d="M30 150 q20 -12 40 0 t40 0 t40 0 t20 0" stroke="#6c9be0" stroke-width="3" fill="none" opacity=".5"/>
+          <rect x="92" y="92" width="16" height="94" fill="#f4c430"/>
+        </g>
+        <g id="giftLid">
+          <rect x="22" y="62" width="156" height="34" rx="6" fill="#3a68d0"/>
+          <rect x="92" y="62" width="16" height="34" fill="#f4c430"/>
+          <path d="M100 62 C 66 12, 28 40, 100 62 Z" fill="#f4c430"/>
+          <path d="M100 62 C 134 12, 172 40, 100 62 Z" fill="#e39b2d"/>
+        </g>
+      </svg>
+      <span class="lock" aria-hidden="true">🔒</span>
+    </button>
+    <button id="skip" class="linklike">Saltar el desafío</button>
+
+    <article id="letter" class="letter" hidden>
+      <p class="letter-kicker" data-bind="nombre"></p>
+      <div id="letterBody"></div>
+      <p class="sign" id="sign"></p>
+      <div class="letter-actions">
+        <button id="again" class="btn btn-ghost">Volver al retrato</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Hecho con amor, color y un poco de código ✦ Navidad 2026</p>
+  <p class="small">Las obras de Van Gogh son de dominio público.</p>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+  <div class="lb-body">
+    <img id="lbImg" alt="">
+    <div class="lb-info">
+      <h3 id="lbTitle"></h3>
+      <p class="lb-meta" id="lbMeta"></p>
+      <p id="lbText"></p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

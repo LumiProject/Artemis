@@ -1,0 +1,51 @@
+UNA NOCHE ESTRELLADA PARA TI - Guía rápida
+==========================================
+
+ARCHIVOS
+  index.html   Estructura de la página
+  styles.css   Diseño y animaciones
+  script.js    Toda la interactividad (y tu configuración al inicio)
+  retrato.jpg  <-- TÚ LO AGREGAS: el retrato de ella (mismo nombre, misma carpeta)
+  img/         <-- OPCIONAL: imágenes de las obras (ver abajo)
+
+PASO 1: PON EL RETRATO
+  Copia tu imagen en la misma carpeta y llámala exactamente: retrato.jpg
+  (Si tiene otro nombre o formato, cambia CONFIG.retrato en script.js)
+  Recomendado: vertical, proporción 4:5 (por ejemplo 1600 x 2000 px).
+
+PASO 2: PERSONALIZA EL TEXTO
+  Abre script.js. Al inicio, dentro de CONFIG:
+    nombre  -> como la llamas ("Sofía", "Mi amor"...)
+    de      -> tu nombre (firma de la carta)
+    carta   -> los párrafos de tu carta final (puedes añadir o quitar)
+
+PASO 3: ABRIR
+  Doble clic en index.html. Funciona en Chrome, Edge, Safari y Firefox,
+  también en celular. La música se activa al presionar "Entrar".
+
+IMÁGENES DE LAS OBRAS DE VAN GOGH
+  La galería intenta cargar primero tu carpeta img/ y, si no encuentra el
+  archivo, lo descarga de Wikimedia Commons (requiere internet).
+  Si una imagen remota falla, la tarjeta muestra un fondo pintado de respaldo.
+  Para que funcione sin internet, descarga las obras (son de dominio público)
+  de commons.wikimedia.org y guárdalas en la carpeta img/ con estos nombres:
+    noche-estrellada.jpg   girasoles.jpg      cafe-noche.jpg
+    lirios.jpg             dormitorio.jpg     trigal-cuervos.jpg
+    autorretrato.jpg
+
+PUBLICARLA PARA QUE ELLA ABRA UN LINK
+  - Netlify Drop (app.netlify.com/drop): arrastra la carpeta completa. Listo.
+  - GitHub Pages o Vercel también sirven.
+  Sube la carpeta con retrato.jpg (e img/ si la usas) incluida.
+
+QUÉ INCLUYE
+  - Cielo animado con pinceladas y estrellas que reacciona al scroll
+  - Intro con música generativa (botón ♪ para silenciar)
+  - Cuenta regresiva a Navidad
+  - Retrato cubierto de pintura fresca que ella descubre con el mouse o el dedo
+  - Galería con efecto 3D y visor ampliado con historia de cada obra
+  - Lienzo propio para pintar (pincelada, remolino, estrellas) y guardar PNG
+  - Línea de vida de Vincent y desafío de 5 preguntas
+  - Regalo que se abre con confeti y carta que se escribe sola
+
+CAMBIAR COLORES: variables al inicio de styles.css (--gold, --blue, --night).
