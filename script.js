@@ -27,34 +27,7 @@ const fine = matchMedia('(pointer: fine)').matches;
 $$('[data-bind="nombre"]').forEach(el => el.textContent = CONFIG.nombre);
 $('#portrait').src = CONFIG.retrato;
 
-/* 🔒 BLOQUEO HASTA NAVIDAD */
 
-const DESBLOQUEO = new Date(2026, 11, 25, 0, 0, 0); // año, mes (0=ene, 11=dic), día, hora, min, seg
-if (new Date() < DESBLOQUEO) {
-  document.body.className = '';
-  document.body.innerHTML = `
-    <div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem;
-                background:radial-gradient(circle at 50% 40%,#16205c,#0b1030)">
-      <div>
-        <p class="eyebrow">Un regalo de Navidad</p>
-        <h1 style="font-size:clamp(2.2rem,7vw,4.5rem);color:#f4c430;margin:.5rem 0 1rem">
-          Aún no es hora, ${CONFIG.nombre} ✦</h1>
-        <p style="font-size:1.4rem;margin-bottom:1.5rem">Tu noche estrellada se abre en:</p>
-        <p id="lockTimer" style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,5vw,2.6rem);color:#f6ebcb"></p>
-      </div>
-    </div>`;
-  const pintar = () => {
-    const d = DESBLOQUEO - new Date();
-    if (d <= 0) return location.reload();
-    const t = (n, u) => `${n} ${u}`;
-    $('#lockTimer').textContent = [
-      t(Math.floor(d / 864e5), 'días'), t(Math.floor(d / 36e5) % 24, 'h'),
-      t(Math.floor(d / 6e4) % 60, 'min'), t(Math.floor(d / 1e3) % 60, 's')
-    ].join(' · ');
-  };
-  pintar(); setInterval(pintar, 1000);
-  throw new Error('Bloqueada hasta Navidad'); // detiene el resto del script (es normal ver este aviso en la consola)
-}
 
 /* =====================================================================
    1) CIELO ANIMADO (campo de flujo estilo pinceladas)
